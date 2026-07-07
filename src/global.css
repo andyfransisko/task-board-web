@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Custom Properties for theming */
+:root {
+  --bg-app: #f1f5f9;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #e2e8f0;
+  --bg-hover: #f1f5f9;
+  --bg-modal: rgba(0,0,0,0.5);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --shadow: rgba(0,0,0,0.1);
+  --card-bg: #ffffff;
+  --list-bg: #e2e8f0;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+}
+
+html.dark {
+  --bg-app: #0f172a;
+  --bg-primary: #1e293b;
+  --bg-secondary: #0f172a;
+  --bg-tertiary: #334155;
+  --bg-hover: #334155;
+  --bg-modal: rgba(0,0,0,0.7);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #334155;
+  --border-light: #1e293b;
+  --shadow: rgba(0,0,0,0.4);
+  --card-bg: #1e293b;
+  --list-bg: #0f172a;
+  --input-bg: #1e293b;
+  --input-border: #475569;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Sortable ghost state */
+.sortable-ghost {
+  opacity: 0.4;
+  background: var(--bg-tertiary) !important;
+}
+
+.sortable-drag {
+  opacity: 0.9;
+  box-shadow: 0 10px 30px var(--shadow);
+  transform: rotate(2deg);
+}
+
+/* Flatpickr dark overrides */
+html.dark .flatpickr-calendar {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+html.dark .flatpickr-month,
+html.dark .flatpickr-weekdays,
+html.dark span.flatpickr-weekday {
+  background: #1e293b;
+  color: #94a3b8;
+  fill: #94a3b8;
+}
+html.dark .flatpickr-day {
+  color: #f1f5f9;
+}
+html.dark .flatpickr-day:hover,
+html.dark .flatpickr-day.selected {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+html.dark .flatpickr-day.today {
+  border-color: #3b82f6;
+}
+html.dark .numInputWrapper input,
+html.dark .flatpickr-monthDropdown-months {
+  color: #f1f5f9;
+}
+html.dark .flatpickr-prev-month svg,
+html.dark .flatpickr-next-month svg {
+  fill: #94a3b8;
+}
